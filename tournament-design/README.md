@@ -1,8 +1,16 @@
-# Could losing a match help you win the cup?
+# Can tournament rules give a weaker pair a better chance of winning the cup?
+
+If you run a badminton cup, you probably want two things. Every pair should have a reason to try to win every match. And a pair that plays better badminton should have at least as good a chance of taking home the trophy. Can you count on one to give you the other?
+
+In 2000, Allen Schwenk showed that the way players are placed in a knockout draw can give a stronger player a smaller chance of winning the tournament. In 2018, Peter Hegarty, Anders Martinsson, and Edvin Wedin asked what happens if the rules treat everyone alike and losing a match can never help a player. They proved that even then, a weaker player can have a better chance of winning the title. For an organiser, that means checking who the format rewards as well as whether anyone has a reason to lose. [Original research and its background](https://arxiv.org/abs/1803.00823)
+
+The researchers also asked how far that advantage could go. They proposed a rule that, in a four-player event meeting their conditions, would give the top-ranked player at least a **25%** chance of winning. Years later, Left to Solve contributor **@grp06**, building on work by **@tatashbar**, used the proof checker Lean to verify an exception. In a format with five matches and a ticket draw, each of the two strongest entrants has only a **23.61%** chance. That single example disproves the proposed limit. [Original conjecture](https://arxiv.org/abs/1803.00823) · [Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/d2439b57ea/statements/arxiv-1803.00823.lean) · [Checked proof](https://github.com/lefttosolve2/open-math-agents/pull/14496)
+
+## Why Olympic badminton organisers changed the draw
 
 At the London 2012 Olympics, some badminton pairs had already qualified for the quarter-finals before they played their last group match. They could see who they would face next. Losing could give them an easier opponent and a better chance of winning gold. Four women’s doubles pairs were disqualified for failing to try to win. For Rio 2016, organisers changed the rules. Pairs finishing second learned their places in a draw after the group matches. That made it harder to choose an opponent by losing. [Rio 2016 official report](https://digital.la84.org/digital/api/collection/p17103coll8/id/97972/download)
 
-Imagine you are writing the rules for your own badminton cup. You fix the London problem and check that losing a match can never help a pair. You also give every pair the same rules. Does the stronger pair now have at least as good a chance of lifting the cup as a weaker one? In 2018, three mathematicians proved that the answer can still be **no**. The invented club cup below lets you see how. [Original research](https://arxiv.org/abs/1803.00823)
+The Olympic rule change came before the paper. To see the researchers’ separate finding about who wins the trophy, try two formats with the same four pairs at an imaginary club.
 
 ## Start with an ordinary badminton knockout
 
@@ -20,12 +28,6 @@ The Python script checks every possible draw and set of results. With the same m
 | --- | ---: | ---: |
 | A or B, each | 1/2 (50.00%) | 17/72 (23.61%) |
 | C or D, each | 0 (0.00%) | 19/72 (26.39%) |
-
-## What the research and the Lean proof each add
-
-**The original research identified the problem.** Peter Hegarty, Anders Martinsson, and Edvin Wedin studied tournaments that treat entrants alike and give them no reason to lose a match on purpose. They showed that even tournaments satisfying both conditions can give a stronger entrant worse title odds. They went further and proposed a complete description of the title odds such formats could produce. For four entrants under their model, that description gives the first-ranked entrant a title chance of at least **25%**. [Original paper, Conjecture 4.2](https://arxiv.org/abs/1803.00823)
-
-**The Lean proof shows where that prediction breaks.** Left to Solve contributor **@grp06**, building on work by **@tatashbar**, verified that the five-match format meets the paper’s conditions and puts the first-ranked entrant at **17/72**, or **23.61%**. One valid format below 25% is enough to disprove the proposed description. [Original Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/d2439b57ea/statements/arxiv-1803.00823.lean) · [Merged Lean disproof](https://github.com/lefttosolve2/open-math-agents/pull/14496)
 
 ## What to check before running the club cup
 
