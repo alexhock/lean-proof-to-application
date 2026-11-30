@@ -1,6 +1,30 @@
-# What the tournament proof can teach us about sports betting
+# How the Indian Wells draw changed the title odds
 
-In tennis, a bet on who wins a semifinal asks you to judge one matchup. A bet on who wins the tournament asks you to judge the whole draw. A player can be the favorite against everyone in the field and still have a lower chance of lifting the trophy than a rival with an easier route.
+In 2017, tennis analyst Jeff Sackmann asked how much harder the Indian Wells draw had made it for Novak Djokovic to win the title. A tournament organiser chooses the rules before anyone plays. Sackmann’s job in this analysis was to take those rules as given and work out what the draw meant for each player. He published his numbers a year before the tournament-design paper appeared. [Sackmann’s forecast](https://www.tennisabstract.com/blog/2017/03/13/the-indian-wells-quarter-of-death/) · [Original research](https://arxiv.org/abs/1803.00823)
+
+## A real draw that flipped the favorite
+
+At the **2017 Indian Wells men’s tournament**, Novak Djokovic landed in the same quarter of the draw as Roger Federer, Rafael Nadal, Juan Martín del Potro, and Nick Kyrgios. Andy Murray was in the other half. Jeff Sackmann rated Djokovic the strongest player in his model. Using the same player ratings throughout, he reconstructed title chances averaged over possible draws and compared them with title chances in the actual draw. [Tennis Abstract analysis](https://www.tennisabstract.com/blog/2017/03/13/the-indian-wells-quarter-of-death/) · [ATP account of the draw](https://www.atptour.com/en/news/rivalries-kyrgios-zverev)
+
+| Player | Averaged over possible draws | In the actual draw |
+| --- | ---: | ---: |
+| Novak Djokovic | **26.08%** | 19.05% |
+| Andy Murray | 19.30% | **26.03%** |
+
+The draw moved Murray ahead of Djokovic in Sackmann’s model, because their paths to the final had changed. The Indian Wells figures come from his separate analysis published during the tournament. [Tennis Abstract analysis](https://www.tennisabstract.com/blog/2017/03/13/the-indian-wells-quarter-of-death/)
+
+## How the draw could change an Indian Wells bet
+
+Suppose you’re comparing Djokovic and Murray in the **tournament winner** market after the bracket is announced. To see how the calculation changes the decision, give both players the same illustrative price of **4.00** in decimal odds. At that price, a $1 winning bet returns $4 including the stake. You need a win probability above **25%** for the bet to have positive expected value.
+
+| What you use to make the decision | Djokovic’s title chance | Murray’s title chance | Model-based choice at 4.00 |
+| --- | ---: | ---: | --- |
+| Keep using the estimates from before the draw | **26.08%** | 19.30% | Djokovic clears 25% |
+| Recalculate with the actual bracket | 19.05% | **26.03%** | Murray clears 25% |
+
+Using the actual draw, switching from Djokovic to Murray raises the model’s estimated chance of cashing the bet from **19.05% to 26.03%**, a difference of **6.98 percentage points** at the same illustrative payout. With real prices, compare each player separately. Use `1 ÷ decimal odds` to get the break-even chance, and pass if the draw-based estimate fails to clear it or is too close to call. For example, a contemporary preview reported Djokovic at prices as short as **5/2** (decimal **3.50**), which requires about **28.57%** to break even. Neither estimate for Djokovic clears that price. [Sackmann’s estimates](https://www.tennisabstract.com/blog/2017/03/13/the-indian-wells-quarter-of-death/) · [Contemporary price report](https://www.sportinglife.com/tennis/news/indian-wells-tips/42539)
+
+Federer won Indian Wells, so both example bets would have lost. The two estimates came from the same model. Only the information about the draw changed. To establish a betting edge, you’d need to test forecasts calculated before play against the prices actually offered across many tournaments. [ATP tournament result](https://www.atptour.com/en/news/federer-wawrinka-indian-wells-2017-final)
 
 ## Run the code before and after the draw
 
@@ -26,36 +50,8 @@ Add up the two ways A can win the title. A beats B in 55% of the finals they pla
 
 From the repository root, run `python tournament-design/tournament.py`. The last table prints the before-and-after calculation.
 
-## A real draw that flipped the favorite
+## What the tournament-design research adds
 
-At the **2017 Indian Wells men’s tournament**, Novak Djokovic landed in the same quarter of the draw as Roger Federer, Rafael Nadal, Juan Martín del Potro, and Nick Kyrgios. Andy Murray was in the other half. Jeff Sackmann rated Djokovic the strongest player in his model. Using the same player ratings throughout, he reconstructed title chances averaged over possible draws and compared them with title chances in the actual draw. [Tennis Abstract analysis](https://www.tennisabstract.com/blog/2017/03/13/the-indian-wells-quarter-of-death/) · [ATP account of the draw](https://www.atptour.com/en/news/rivalries-kyrgios-zverev)
+If you organise a cup, you can try two sets of rules with the same players and see which one gives stronger players a better chance. The 2018 paper showed why that check matters even when everyone has a reason to try to win. The later Lean proof gives one exact example. Under its five-match rules and ticket draw, each of the two strongest pairs has a 23.61% chance of winning. A calculator that rounded that up to 25% because it treated the researchers’ conjecture as a rule would give the wrong answer. [Worked badminton example](README.md) · [Lean proof](https://github.com/lefttosolve2/open-math-agents/pull/14496)
 
-| Player | Averaged over possible draws | In the actual draw |
-| --- | ---: | ---: |
-| Novak Djokovic | **26.08%** | 19.05% |
-| Andy Murray | 19.30% | **26.03%** |
-
-The draw moved Murray ahead of Djokovic in Sackmann’s model, just as the fixed draw moved B ahead of A in the example above. The Indian Wells figures come from his separate analysis published during the tournament. [Tennis Abstract analysis](https://www.tennisabstract.com/blog/2017/03/13/the-indian-wells-quarter-of-death/)
-
-## How the draw could change an Indian Wells bet
-
-Suppose you’re comparing Djokovic and Murray in the **tournament winner** market after the bracket is announced. To see how the calculation changes the decision, give both players the same illustrative price of **4.00** in decimal odds. At that price, a $1 winning bet returns $4 including the stake. You need a win probability above **25%** for the bet to have positive expected value.
-
-| What you use to make the decision | Djokovic’s title chance | Murray’s title chance | Model-based choice at 4.00 |
-| --- | ---: | ---: | --- |
-| Keep using the estimates from before the draw | **26.08%** | 19.30% | Djokovic clears 25% |
-| Recalculate with the actual bracket | 19.05% | **26.03%** | Murray clears 25% |
-
-Using the actual draw, switching from Djokovic to Murray raises the model’s estimated chance of cashing the bet from **19.05% to 26.03%**, a difference of **6.98 percentage points** at the same illustrative payout. With real prices, compare each player separately. Use `1 ÷ decimal odds` to get the break-even chance, and pass if the draw-based estimate fails to clear it or is too close to call. For example, a contemporary preview reported Djokovic at prices as short as **5/2** (decimal **3.50**), which requires about **28.57%** to break even. Neither estimate for Djokovic clears that price. [Sackmann’s estimates](https://www.tennisabstract.com/blog/2017/03/13/the-indian-wells-quarter-of-death/) · [Contemporary price report](https://www.sportinglife.com/tennis/news/indian-wells-tips/42539)
-
-Federer won Indian Wells, so both example bets would have lost. The comparison shows how a better estimate can change which bet you take or whether you bet at all. To establish a betting edge, you’d need to test forecasts calculated before play against the prices actually offered across many tournaments. [ATP tournament result](https://www.atptour.com/en/news/federer-wawrinka-indian-wells-2017-final)
-
-## Where the Lean proof helps
-
-The tennis calculation holds the rules fixed and changes what we know about the draw. The Lean proof supplies an exact test of another input, the tournament rules. In the script’s first table, a calculator that assumes an ordinary knockout gives each stronger entrant a **50%** chance of winning. Run the same head-to-head probabilities through the proof’s actual five-match schedule and ticket rules, and the answer is **17/72 (23.61%)** for each stronger entrant and **19/72 (26.39%)** for each weaker one. The proof verifies those rules satisfy the paper’s symmetry and match-incentive conditions and that the first-ranked player wins less often than the paper’s conjecture allowed. The exact result gives you a known answer for testing whether your calculator implements the rules you gave it. [Badminton explanation](README.md) · [Python benchmark](tournament.py) · [Original research](https://arxiv.org/abs/1803.00823) · [Lean proof](https://github.com/lefttosolve2/open-math-agents/pull/14496)
-
-## From a title probability to a market price
-
-In a real tournament, start with the published draw and estimate each possible matchup from match data. In tennis, the court surface is one reason to use different estimates from event to event. Work through every route to the final, then see how much your result moves when you change the matchup estimates.
-
-At decimal odds of **2.20**, the break-even win probability is about **45.45%**. B’s **44.1%** in the toy example falls below that threshold, even though B is the most likely winner. That comparison depends on the quality of your probability estimate. The proof tests how the model handles the draw and rules. Any claim of a betting edge would need evidence from real tournaments and the prices actually available, which include the bookmaker’s margin. [Research on betting prices and margins](https://www.tandfonline.com/doi/full/10.1080/00036846.2025.2507979)
+For Indian Wells, Sackmann could already calculate the effect of the draw. The proof changes neither number in his forecast. We found no public evidence that a bookmaker used the conjecture to set prices or that the proof improved a real bet.

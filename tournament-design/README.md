@@ -1,6 +1,8 @@
-# How weaker badminton pairs can have better odds of winning a tournament
+# Could losing a match help you win the cup?
 
-Imagine you run a badminton club and want your doubles cup to reward the strongest pair. You draw the slots at random and check that losing a match can never improve a pair’s chances of winning the cup. Do those two rules guarantee better title odds for the stronger pairs? Tournament researchers showed that stronger entrants can still end up with worse odds. A later Lean proof showed that the possible outcomes go beyond what those researchers predicted. [Original research](https://arxiv.org/abs/1803.00823) · [Lean proof](https://github.com/lefttosolve2/open-math-agents/pull/14496)
+At the London 2012 Olympics, some badminton pairs had already qualified for the quarter-finals before they played their last group match. They could see who they would face next. Losing could give them an easier opponent and a better chance of winning gold. Four women’s doubles pairs were disqualified for failing to try to win. For Rio 2016, organisers changed the rules. Pairs finishing second learned their places in a draw after the group matches. That made it harder to choose an opponent by losing. [Rio 2016 official report](https://digital.la84.org/digital/api/collection/p17103coll8/id/97972/download)
+
+Imagine you are writing the rules for your own badminton cup. You fix the London problem and check that losing a match can never help a pair. You also give every pair the same rules. Does the stronger pair now have at least as good a chance of lifting the cup as a weaker one? In 2018, three mathematicians proved that the answer can still be **no**. The invented club cup below lets you see how. [Original research](https://arxiv.org/abs/1803.00823)
 
 ## Start with an ordinary badminton knockout
 
@@ -31,4 +33,6 @@ If your club uses groups, pick a pair that is already through and write down its
 
 From the repository root, run `python tournament-design/tournament.py`. The script also checks a version where the first-ranked pair is favored against every opponent and upsets can happen. [Python example](tournament.py)
 
-For a tennis example showing how the draw can change tournament-winner odds, see [What the tournament proof can teach us about sports betting](sports-betting.md).
+FIFA faced a related choice for the 2026 men’s World Cup. It chose twelve groups of four over sixteen groups of three. One reason it gave was to reduce the risk of teams cooperating on a result that suited them both. Rio’s rule change predates the paper, and FIFA’s announcement gives no indication that it used the paper. These cases show who makes these decisions and what is at stake. [FIFA’s explanation](https://www.fifa.com/en/articles/date-set-for-2026-world-cup-final-canada-mexico-usa)
+
+For a forecaster’s view of a tournament whose rules are already set, see [How the Indian Wells draw changed the title odds](sports-betting.md).
