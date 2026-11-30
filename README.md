@@ -15,5 +15,6 @@ python tournament-design/tournament.py
 Requires Python 3.12 or later and uses only the standard library. The output includes a second scenario where one player is favored in every head-to-head matchup.
 
 - [Tournament design write-up](tournament-design/README.md)
+- [Sports betting application](tournament-design/sports-betting.md)
 - [Python example](tournament-design/tournament.py)
 - [Original Lean problem](https://github.com/lefttosolve2/open-math-agents/blob/d2439b57ea/statements/arxiv-1803.00823.lean) · [Merged disproof](https://github.com/lefttosolve2/open-math-agents/pull/14496)

@@ -30,3 +30,5 @@ The Python script checks every possible draw and set of results. With the same m
 If your club uses groups, pick a pair that is already through and write down its next opponent after a win and after a loss. That shows whether a loss can buy an easier route. To check who the format tends to reward, give your candidate formats the same estimated matchup odds and compare how often each pair wins the cup. The five-match example gives you a known answer for testing that calculation before you rely on it.
 
 From the repository root, run `python tournament-design/tournament.py`. The script also checks a version where the first-ranked pair is favored against every opponent and upsets can happen. [Python example](tournament.py)
+
+For a tennis example showing how the draw can change tournament-winner odds, see [What the tournament proof can teach us about sports betting](sports-betting.md).
