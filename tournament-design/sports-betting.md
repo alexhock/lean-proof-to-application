@@ -35,7 +35,20 @@ At the **2017 Indian Wells men’s tournament**, Novak Djokovic landed in the sa
 | Novak Djokovic | **26.08%** | 19.05% |
 | Andy Murray | 19.30% | **26.03%** |
 
-The draw moved Murray ahead of Djokovic in Sackmann’s model, just as the fixed draw moved B ahead of A in the example above. The Indian Wells figures come from his separate analysis published during the tournament. Federer went on to win. To test whether the forecast could have identified a pricing error, you’d need timestamped forecasts and the prices available after the draw. [Tennis Abstract analysis](https://www.tennisabstract.com/blog/2017/03/13/the-indian-wells-quarter-of-death/) · [ATP tournament result](https://www.atptour.com/en/news/federer-wawrinka-indian-wells-2017-final)
+The draw moved Murray ahead of Djokovic in Sackmann’s model, just as the fixed draw moved B ahead of A in the example above. The Indian Wells figures come from his separate analysis published during the tournament. [Tennis Abstract analysis](https://www.tennisabstract.com/blog/2017/03/13/the-indian-wells-quarter-of-death/)
+
+## How the draw could change an Indian Wells bet
+
+Suppose you’re comparing Djokovic and Murray in the **tournament winner** market after the bracket is announced. To see how the calculation changes the decision, give both players the same illustrative price of **4.00** in decimal odds. At that price, a $1 winning bet returns $4 including the stake. You need a win probability above **25%** for the bet to have positive expected value.
+
+| What you use to make the decision | Djokovic’s title chance | Murray’s title chance | Model-based choice at 4.00 |
+| --- | ---: | ---: | --- |
+| Keep using the estimates from before the draw | **26.08%** | 19.30% | Djokovic clears 25% |
+| Recalculate with the actual bracket | 19.05% | **26.03%** | Murray clears 25% |
+
+Using the actual draw, switching from Djokovic to Murray raises the model’s estimated chance of cashing the bet from **19.05% to 26.03%**, a difference of **6.98 percentage points** at the same illustrative payout. With real prices, compare each player separately. Use `1 ÷ decimal odds` to get the break-even chance, and pass if the draw-based estimate fails to clear it or is too close to call. For example, a contemporary preview reported Djokovic at prices as short as **5/2** (decimal **3.50**), which requires about **28.57%** to break even. Neither estimate for Djokovic clears that price. [Sackmann’s estimates](https://www.tennisabstract.com/blog/2017/03/13/the-indian-wells-quarter-of-death/) · [Contemporary price report](https://www.sportinglife.com/tennis/news/indian-wells-tips/42539)
+
+Federer won Indian Wells, so both example bets would have lost. The comparison shows how a better estimate can change which bet you take or whether you bet at all. To establish a betting edge, you’d need to test forecasts calculated before play against the prices actually offered across many tournaments. [ATP tournament result](https://www.atptour.com/en/news/federer-wawrinka-indian-wells-2017-final)
 
 ## Where the Lean proof helps
 
