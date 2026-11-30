@@ -1,37 +1,40 @@
-# When the better teams have worse odds
+# What Olympic badminton can teach us about tournament rules
 
-Four teams are playing for one spot in an esports final. You have five matches to award it. Everyone gets an equal shot at drawing any slot, and winning a match can never hurt a team’s chances of qualifying. Sounds like a format that should favor the better teams.
+At the 2012 London Olympics, China’s top-seeded women’s badminton doubles pair, Wang Xiaoli and Yu Yang, had already made the quarterfinals. Losing their last group match put them on a path that kept their Chinese teammates in the other half of the draw. They could only meet in the final. The Badminton World Federation disqualified four pairs, including Wang and Yu, for failing to make their best efforts to win. [Olympic results and match account](https://www.olympedia.org/results/304193?id=304070) · [Badminton World Federation annual report](https://system.bwfbadminton.com/documents/folder_1_81/folder_1_82/folder_1_93/9.%20Annual%20Report%202012.pdf)
 
-Here’s the surprise. In a five-match format checked in Lean by a Left to Solve contributor, each of the two weaker entrants wins the tournament **26.39%** of the time. Each stronger entrant wins it **23.61%** of the time. The weaker entrants have better title odds even though they always lose head-to-head against the stronger pair. [Original Lean disproof](https://github.com/lefttosolve2/open-math-agents/pull/14496)
+Here’s a check a badminton organizer can run before publishing the draw. For a pair that has already qualified, trace the route if they win their last group match and trace it again if they lose. Who would they play in the quarterfinal? When could they meet the top seed? If losing gives them an easier route, try a different rule and run the check again. For instance, a draw among qualified pairs held after the group stage can remove that particular reason to lose if it gives a pair the same odds of drawing each eligible opponent regardless of its final group placing.
 
-## How the format works
+## Try it with four pairs at a badminton club
 
-Draw players into four slots. Two pairs play twice, then one player from each pair meets in the fifth match. The rules turn those five results into three lottery tickets. Draw one ticket at random to pick the champion. A player who changes a loss into a win, with the other four results held fixed, always keeps or gains tickets. [Schedule and lottery in Lean](https://github.com/lefttosolve2/open-math-agents/blob/d2439b57ea/proofs/arxiv-1803.00823.lean#L20-L39)
+Now imagine a club competition with four doubles pairs. A and B are the two strongest pairs. They’re evenly matched and always beat C and D. The two weaker pairs are evenly matched with each other. In two semifinals and a final, C and D have **zero** chance of winning the title. To lift the cup, either would have to beat one of the favorites along the way.
 
-Watch what can happen in one draw. A and B, the two stronger players, play twice and split their matches. C and D, the weaker pair, also split theirs. B beats D in the last match. If the draw puts A, C, D, and B in slots 0 through 3 in that order, the rules give one ticket each to B, C, and D. A gets none. The title depends on how the format counts wins across the whole schedule, including which opponents the draw assigned to each player.
+The Lean proof gives the club a deliberately unusual format to test. Randomly draw the pairs into four slots. Two matchups are played twice each. Then one pair from each matchup meets in a fifth match. The five results determine who gets three lottery tickets, and one ticket drawn at random decides the champion. Turning a loss into a win, with the other results held fixed, can only keep or increase the winning pair’s ticket count. [Schedule and ticket rules in Lean](https://github.com/lefttosolve2/open-math-agents/blob/d2439b57ea/proofs/arxiv-1803.00823.lean#L20-L39)
 
-The script tallies every version of that story. It goes through all 24 ways to draw the slots and all 32 possible strings of match results. It uses exact fractions and assumes each match result is independent once the two players in the match are given. Here’s what it gets when the two players in each tier are equally strong. [Python example](tournament.py)
+Picture one afternoon at the club. A and B play twice and win once each. C and D do the same. B beats D in the last match. With A, C, D, and B drawn into slots 0 through 3 in that order, **B, C, and D each get a ticket. A gets none.** C and D are both in the title draw despite winning only against each other.
 
-| Player | Five matches and a lottery | Random knockout |
+The Python script works through all 24 slot assignments and 32 possible sets of match results. It assumes the matches are independent once the opponents are known and uses fractions to get exact answers. [Python example](tournament.py)
+
+| Badminton pair | Five matches and a lottery | Two semifinals and a final |
 | --- | ---: | ---: |
 | A | 17/72 (23.61%) | 1/2 (50.00%) |
 | B | 17/72 (23.61%) | 1/2 (50.00%) |
 | C | 19/72 (26.39%) | 0 (0.00%) |
 | D | 19/72 (26.39%) | 0 (0.00%) |
 
-The three-match knockout uses the same matchup odds and a random draw. At least one stronger player always reaches the final, and neither C nor D can beat them. The two formats show how much the rules can change the result even when the players and their head-to-head odds stay the same.
+Put C and D together and a weaker pair takes the club title **52.78%** of the time in the lottery format. The same four pairs and the same head-to-head odds give **0%** in the knockout. Those numbers describe the example’s rules and assumptions. A club can use them as a known answer when testing software that compares its actual formats.
 
-The script then gives A a 51% chance against B and a 99% chance against either C or D. Now A is the only player favored against everyone. A wins the five-match format **24.02%** of the time, while C wins **26.09%**. The reversal can happen even with a single favorite and a chance of upsets. [Python example](tournament.py)
+The script also tries a version with upsets. A has a 51% chance against B and a 99% chance against C or D, making A the only pair favored against everyone. A still wins the five-match format **24.02%** of the time, compared with **26.09%** for C. [Python example](tournament.py)
 
-## How to test a real qualifier
+## The same kind of check in World Cup football
 
-Go back to those five broadcast slots. An organizer could run two single-match semifinals and use up to three matches for a best-of-three final. Or the organizer could put the extra matches earlier in the schedule, where one bad result might otherwise send a team home. The question is where those extra matches do the most good for the event.
+At the 1982 World Cup, Algeria had already finished its group games when West Germany played Austria. A 1–0 win for West Germany sent both teams through on goal difference and knocked Algeria out. That was the final score. To check a football group of this kind, make a table of who goes through at 0–0, 1–0, 2–0, 3–0, and so on. Then check what changes when the last two group matches kick off together. The teams can still see live scores, but neither starts its last match knowing the other match’s final score. [FIFA’s account of the 1982 group](https://www.fifa.com/en/articles/world-cup-qatar-2022-surprises-that-shook-the-world)
 
-1. **Start with the matchups.** Estimate each team’s chance of beating each other team from past results or ratings. Run the analysis again with narrower or wider gaps between teams to see how much the decision depends on those estimates.
-2. **Compare formats that fit the broadcast.** For each candidate, count how often each team takes the qualifying spot, how many matches are played, and how often the last match still affects who advances. An organizer who wants the strongest team at the final will care about the first number. A producer who needs a predictable finish will care about the other two as well.
-3. **Check what happens when a team loses on purpose.** At each point where a match is about to start, compare each team’s chance of qualifying after a win and after a loss. In a format that uses early results to seed later rounds, this can expose a case where losing buys an easier next match and improves the team’s overall chances.
+## Two questions to ask before publishing the rules
 
-Before using a simulator to make that call, run it on the five-match example and check whether it reproduces the known odds. It’s a test with an answer you can check down to the fraction. If the simulator misses the reversal, check how it draws slots, handles repeat matchups, and turns results into a champion.
+1. **Does a better result help right now?** Take a match that is about to start. Check what a win and a loss do to the team’s route through the tournament. In football, check what scoring one more goal changes as well.
+2. **Does the format pick the kind of winner you want?** Give different formats the same set of head-to-head odds. Compare who wins and how many matches each format needs. If the goal is to send the strongest pair to a regional final, measure how often that pair actually qualifies.
+
+A tournament can pass the first check and still surprise you on the second. The five-match badminton example is small enough to show exactly where the two questions come apart.
 
 ## What Lean proved
 
