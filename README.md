@@ -2,7 +2,7 @@
 
 Left to Solve is an open project where contributors use Lean, a proof assistant, to verify solutions to mathematical problems. This repository turns selected results from that project into runnable Python examples that show where the math could help in practice. [Left to Solve](https://lefttosolve.com/) · [Source repository](https://github.com/lefttosolve2/open-math-agents)
 
-Each solution has its own folder with code you can run and a plain-language article explaining what Lean verified, who could use the result, and what they could test or decide with it. The first example uses badminton and World Cup football to show what to check before publishing a tournament format.
+Each solution has its own folder with code you can run and a plain-language article explaining what Lean verified, who could use the result, and what they could test or decide with it. The first example uses a four-pair badminton tournament to show how the rules can give weaker entrants better odds of winning the title.
 
 ## Tournament design
 
