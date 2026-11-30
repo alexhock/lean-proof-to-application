@@ -1,5 +1,0 @@
-Four players. A uniform draw. Winning a match never hurts. Each stronger player wins the title 23.61% of the time. Each weaker player wins it 26.39%. Python reproduces the Lean result.
-
-Blog https://github.com/alexhock/lean-proof-to-application/blob/main/blog.md
-Python https://github.com/alexhock/lean-proof-to-application/blob/main/tournament.py
-Lean https://github.com/lefttosolve2/open-math-agents/blob/d2439b57ea/statements/arxiv-1803.00823.lean
