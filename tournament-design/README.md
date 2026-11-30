@@ -4,7 +4,7 @@ If you run a badminton cup, you probably want two things. Every pair should have
 
 In 2000, Allen Schwenk showed that the way players are placed in a knockout draw can give a stronger player a smaller chance of winning the tournament. In 2018, Peter Hegarty, Anders Martinsson, and Edvin Wedin asked what happens if the rules treat everyone alike and losing a match can never help a player. They proved that even then, a weaker player can have a better chance of winning the title. For an organiser, that means checking who the format rewards as well as whether anyone has a reason to lose. [Original research and its background](https://arxiv.org/abs/1803.00823)
 
-The researchers also asked how far that advantage could go. They proposed a rule that, in a four-player event meeting their conditions, would give the top-ranked player at least a **25%** chance of winning. Years later, Left to Solve contributor **@grp06**, building on work by **@tatashbar**, used the proof checker Lean to verify an exception. In a format with five matches and a ticket draw, each of the two strongest entrants has only a **23.61%** chance. Why five matches? The proposed limit was supposed to hold for any number of matches. The proof needed just one schedule that broke it. In this one, two opening matchups are each played twice. A fifth match brings together one pair from each matchup. All five results decide who gets tickets for the trophy draw. Five matches are enough to break the 25% limit under these rules. Whether fewer could work is a separate question the proof leaves open. [Original conjecture](https://arxiv.org/abs/1803.00823) · [Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/d2439b57ea/statements/arxiv-1803.00823.lean) · [Checked proof](https://github.com/lefttosolve2/open-math-agents/pull/14496)
+The researchers also asked how far that advantage could go. They proposed a rule that, in a four-player event meeting their conditions, would give the top-ranked player at least a **25%** chance of winning. Years later, Left to Solve contributor **@grp06**, building on work by **@tatashbar**, used the proof checker Lean to verify an exception. In a tournament with **five matches in total** and a ticket draw, each of the two strongest entrants has only a **23.61%** chance. Why five matches? The proposed limit was supposed to hold for any number of matches. The proof needed just one schedule that broke it. Five matches are enough to break the 25% limit under these rules. Whether fewer could work is a separate question the proof leaves open. [Original conjecture](https://arxiv.org/abs/1803.00823) · [Lean statement](https://github.com/lefttosolve2/open-math-agents/blob/d2439b57ea/statements/arxiv-1803.00823.lean) · [Checked proof](https://github.com/lefttosolve2/open-math-agents/pull/14496)
 
 ## Why Olympic badminton organisers changed the draw
 
@@ -18,7 +18,17 @@ Four pairs enter your club cup. A and B are evenly matched and always beat C and
 
 ## Change the rules and keep the same four pairs
 
-The Lean proof uses five matches and a ticket draw. The pairs draw their starting slots at random. They play two matches in each of the opening matchups, then one pair from each matchup meets in the fifth match. The five results determine how three tickets are shared out. One ticket is drawn to decide the winner. For every possible set of results, changing one of your losses to a win can only keep or increase your ticket count. [Match schedule and ticket rules](https://github.com/lefttosolve2/open-math-agents/blob/d2439b57ea/proofs/arxiv-1803.00823.lean#L20-L39)
+The four badminton pairs draw their starting slots at random. Here is one possible schedule for the **whole tournament**.
+
+| Match | Who plays |
+| --- | --- |
+| 1 | A plays B |
+| 2 | A plays B again |
+| 3 | C plays D |
+| 4 | C plays D again |
+| 5 | B plays D |
+
+That makes **five matches in total**. In this draw, A and C each play twice, while B and D each play three times. All five results determine how three tickets are shared out. One ticket is drawn to decide the winner. For every possible set of results, changing one of your losses to a win can only keep or increase your ticket count. [Match schedule and ticket rules](https://github.com/lefttosolve2/open-math-agents/blob/d2439b57ea/proofs/arxiv-1803.00823.lean#L20-L39)
 
 Take one possible draw. A and B play each other twice and win once each. C and D also play twice and win once each. B beats D in the last match. In the proof’s schedule where A, C, D, and B draw slots 0 through 3 in that order, **B, C, and D each get a ticket. A gets none.** C and D can both win the cup despite having beaten only each other.
 
