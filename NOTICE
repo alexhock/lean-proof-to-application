@@ -1,0 +1,12 @@
+Lean Proof to Application
+
+Open Math Agents / Left to Solve
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+The schedule, lottery, and original matchup probabilities in tournament.py
+are adapted from arxiv-1803.00823.lean in Open Math Agents (Apache-2.0).
+The five-match construction is credited to @grp06, building on the formal
+statement and two-tier setup contributed by @tatashbar.
+
+https://github.com/lefttosolve2/open-math-agents/pull/14496
+https://github.com/lefttosolve2/open-math-agents/blob/d2439b57ea/proofs/arxiv-1803.00823.lean
