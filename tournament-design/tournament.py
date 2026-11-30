@@ -58,14 +58,14 @@ def five_match_probabilities(matrix):
     return totals
 
 
-def knockout_probabilities(matrix):
-    """Draw roles uniformly, then play two semifinals and a final."""
+def knockout_probabilities(matrix, drawings=DRAWINGS):
+    """Average knockout title odds over the supplied, equally likely draws."""
     totals = [Fraction(0) for _ in PLAYERS]
-    for a, b, c, d in DRAWINGS:
+    for a, b, c, d in drawings:
         for (left, left_out), (right, right_out) in product(
             ((a, b), (b, a)), ((c, d), (d, c))
         ):
-            chance = matrix[left][left_out] * matrix[right][right_out] / len(DRAWINGS)
+            chance = matrix[left][left_out] * matrix[right][right_out] / len(drawings)
             totals[left] += chance * matrix[left][right]
             totals[right] += chance * matrix[right][left]
     return totals
@@ -99,6 +99,24 @@ def print_comparison(title, matrix):
         print(f"{player:<10} {five_text:>24} {single_text:>24}")
 
 
+def print_tennis_draw_comparison():
+    # Rows and columns are A, B, C, D. Each entry is a match win percentage.
+    percentages = (
+        (50, 55, 60, 95),
+        (45, 50, 55, 90),
+        (40, 45, 50, 80),
+        (5, 10, 20, 50),
+    )
+    matrix = [[Fraction(chance, 100) for chance in row] for row in percentages]
+    before = knockout_probabilities(matrix)
+    after = knockout_probabilities(matrix, drawings=((0, 2, 1, 3),))
+
+    print("\nTennis knockout: before and after the draw")
+    print(f"{'Player':<10} {'Before (all draws)':>24} {'After (A-C and B-D)':>24}")
+    for player, prior, fixed in zip("ABCD", before, after):
+        print(f"{player:<10} {prior:>24.2%} {fixed:>24.2%}")
+
+
 if __name__ == "__main__":
     verify_match_incentives()
     print("Match incentives verified for every possible result.")
@@ -106,3 +124,4 @@ if __name__ == "__main__":
     sensitivity_matrix = match_matrix(Fraction(51, 100), Fraction(99, 100))
     print_comparison("Match probabilities from the Lean proof", lean_matrix)
     print_comparison("Sensitivity check: A favored in every match", sensitivity_matrix)
+    print_tennis_draw_comparison()

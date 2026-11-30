@@ -2,9 +2,18 @@
 
 In tennis, a bet on who wins a semifinal asks you to judge one matchup. A bet on who wins the tournament asks you to judge the whole draw. A player can be the favorite against everyone in the field and still have a lower chance of lifting the trophy than a rival with an easier route.
 
-## A four-player tennis draw
+## Run the code before and after the draw
 
-Imagine a tournament with two semifinals, A against C and B against D. A is the strongest player. A would beat B **55%** of the time if they met, and is favored against C and D as well. But A has a tougher semifinal. A beats C **60%** of the time, while B beats D **90%** of the time.
+Four tennis players enter a knockout. A is favored against everyone and would beat B **55%** of the time. Before the draw is known, the Python calculator averages over every possible way to pair up the four players. After the draw, it uses just the announced semifinals, **A vs C** and **B vs D**. The code keeps every head-to-head probability the same in both runs. [Python example](tournament.py)
+
+| Player | Before the draw, all pairings averaged | After the draw, A vs C and B vs D |
+| --- | ---: | ---: |
+| A | **42.21%** | 35.40% |
+| B | 32.66% | **44.10%** |
+| C | 24.03% | 19.40% |
+| D | 1.09% | 1.10% |
+
+**A starts as the title favorite. Once the draw is known, B becomes the title favorite.** A has a 60% chance of getting past C. B has a 90% chance of getting past D. Here’s how the code works through the finals that could follow that draw.
 
 | Possible final | Chance this final happens | Chance the player on the left wins it |
 | --- | ---: | ---: |
@@ -13,7 +22,9 @@ Imagine a tournament with two semifinals, A against C and B against D. A is the 
 | C vs B | 36% | 45% |
 | C vs D | 4% | 80% |
 
-These are made-up matchup probabilities, with independent match results. Add up the two ways A can win the title. A beats B in 55% of the finals they play and beats D in 95% of theirs. That gives **54% × 55% + 6% × 95% = 35.4%**. B gets **54% × 45% + 36% × 55% = 44.1%**. A is the head-to-head favorite against B, and B is the favorite to win this tournament.
+Add up the two ways A can win the title. A beats B in 55% of the finals they play and beats D in 95% of theirs. That gives **54% × 55% + 6% × 95% = 35.4%**. The example uses made-up matchup probabilities and assumes the matches are independent.
+
+From the repository root, run `python tournament-design/tournament.py`. The last table prints the before-and-after calculation.
 
 ## A real draw that flipped the favorite
 
@@ -24,11 +35,11 @@ At the **2017 Indian Wells men’s tournament**, Novak Djokovic landed in the sa
 | Novak Djokovic | **26.08%** | 19.05% |
 | Andy Murray | 19.30% | **26.03%** |
 
-The draw moved Murray ahead of Djokovic in the model’s title forecast without changing either player’s rating. These are reconstructed estimates from an analysis published during the tournament. To test whether a bettor could have found value at the time, you’d need a forecast made with information available before play and the prices offered after the draw. Federer ended up winning the title, a result entirely possible when the model’s favorite had about a one-in-four chance. [Tennis Abstract analysis](https://www.tennisabstract.com/blog/2017/03/13/the-indian-wells-quarter-of-death/) · [ATP tournament result](https://www.atptour.com/en/news/federer-wawrinka-indian-wells-2017-final)
+The draw moved Murray ahead of Djokovic in Sackmann’s model, just as the fixed draw moved B ahead of A in the example above. The Indian Wells figures come from his separate analysis published during the tournament. Federer went on to win. To test whether the forecast could have identified a pricing error, you’d need timestamped forecasts and the prices available after the draw. [Tennis Abstract analysis](https://www.tennisabstract.com/blog/2017/03/13/the-indian-wells-quarter-of-death/) · [ATP tournament result](https://www.atptour.com/en/news/federer-wawrinka-indian-wells-2017-final)
 
 ## Where the Lean proof helps
 
-The tennis example shows how a fixed draw can change the title favorite. The Lean proof gives a different test for the same modeling mistake. Its five-match tournament draws slots uniformly and gives no entrant a reason to lose a match intentionally. Even so, each stronger entrant wins the title **17/72 of the time**, compared with **19/72** for each weaker entrant. That exact answer makes it a useful test for software that calculates tournament-winner odds. A model that simply ranks title chances by player strength will fail it. [Badminton explanation](README.md) · [Python benchmark](tournament.py) · [Original research](https://arxiv.org/abs/1803.00823) · [Lean proof](https://github.com/lefttosolve2/open-math-agents/pull/14496)
+The tennis calculation holds the rules fixed and changes what we know about the draw. The Lean proof supplies an exact test of another input, the tournament rules. In the script’s first table, a calculator that assumes an ordinary knockout gives each stronger entrant a **50%** chance of winning. Run the same head-to-head probabilities through the proof’s actual five-match schedule and ticket rules, and the answer is **17/72 (23.61%)** for each stronger entrant and **19/72 (26.39%)** for each weaker one. The proof verifies those rules satisfy the paper’s symmetry and match-incentive conditions and that the first-ranked player wins less often than the paper’s conjecture allowed. The exact result gives you a known answer for testing whether your calculator implements the rules you gave it. [Badminton explanation](README.md) · [Python benchmark](tournament.py) · [Original research](https://arxiv.org/abs/1803.00823) · [Lean proof](https://github.com/lefttosolve2/open-math-agents/pull/14496)
 
 ## From a title probability to a market price
 
