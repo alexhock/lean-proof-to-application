@@ -21,7 +21,7 @@ Requires Python 3.12 or later and uses only the standard library. The output inc
 
 ## Network capacity
 
-Could two factory sensors share a three-bit radio link? The basic information checks allow the proposal. A stronger bound rules it out. The example explains how the four-variable entropy proof relates to the limits of network capacity planning. [Worked relay example](network-capacity/README.md) · [Python calculation](network-capacity/relay_bound.py)
+When should network-planning software label a proposed rate achievable? A relay example exercises three answers: impossible at three bits per pair, unresolved at 3½, and achievable at four. [Developer example](network-capacity/research-background/README.md#what-should-network-planning-software-tell-its-user) The example explains how the four-variable entropy proof relates to the limits of network capacity planning. [Worked relay example](network-capacity/README.md) · [Python calculation](network-capacity/relay_bound.py)
 
 ```sh
 python network-capacity/relay_bound.py

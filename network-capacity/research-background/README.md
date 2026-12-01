@@ -14,12 +14,18 @@ The November 2026 Open Math Agents submission credits Yohsuke Takahashi working 
 
 The proof zooms in on one slice of the region. Earlier information inequalities squeeze that slice into a strip that narrows extremely quickly. The proof also constructs actual distributions with points extending along the strip. It shows that no region described by finitely many polynomial tests can have both properties. The project records three independent recompilations and definition checks on 28 November 2026 and invites further expert review. [Project review record, entry itp-entropy-region](https://github.com/lefttosolve2/open-math-agents/blob/d2439b57ea/data/status_overrides.json)
 
-## When does vibration monitoring actually strain a radio link?
+## What should network-planning software tell its user?
 
-A pump technician might need one alarm when vibration rises. To diagnose the fault, the technician might want the full waveform showing how vibration changed from one instant to the next. Sending an occasional alarm costs little airtime. Sending waveforms from many pumps is a different job. Emerson’s AMS Wireless Vibration Monitor can transmit high-resolution waveforms over WirelessHART, and its data sheet identifies bandwidth and battery life as design considerations. [Emerson product data sheet](https://www.emerson.com/is/content/emerson/en/systems-and-software/ams/product-data-sheets/documents/ams-wireless-vibration-monitor.pdf)
+Imagine you maintain a planner that checks whether two reports will fit across a shared link. A colleague proposes displaying “achievable” whenever all the information inequalities in the solver pass. You need a release test for that decision. Use the relay brief, where the lower bound is 3⅓ bits per reading pair and an explicit encoder uses four. Run the example from the repository root. [Relay requirements and bound](../README.md) · [Planner example](../planner_check.py)
 
-To see the scale, suppose a plant wants 10,000 samples a second from each of two channels, at 16 bits per sample. That makes **320,000 bits per second** before packet overhead or compression. A one-second recording every minute would average about **5,333 bits per second** if it could be buffered and sent throughout the minute. These are illustrative settings. The engineer would compare the required delivery time and traffic from all pumps with the measured payload rate available on that network.
+```sh
+python network-capacity/planner_check.py
+```
 
-The Python example asks a smaller, exact question. Given its invented reports and their specified overlap, could three bits per pair of readings carry both reports without losing information? An older inequality proves the answer is no. The three-bit figure is a teaching budget. Applying an entropy bound to a real pump would require evidence about what its signals share and what the receiver must recover. [Worked requirements](../README.md) · [Python bandwidth check](../relay_bound.py)
+| Link budget | Planner result | Evidence shown to the user |
+| --- | --- | --- |
+| 3 bits per pair | Impossible | The required reports carry at least 3⅓ bits per pair. |
+| 3½ bits per pair on average | Unresolved | This budget clears the bound. The available encoder uses four bits. |
+| 4 bits per pair | Achievable | The example checks a four-bit encoder against every possible source input and the receiver can recover both reports. |
 
-The Lean proof explains a limit for planning software that uses these checks. A failed inequality can rule out a proposal. Passing a fixed collection of polynomial checks leaves open whether an encoder can actually deliver every report. [Lean proof](https://github.com/lefttosolve2/open-math-agents/pull/34235)
+The middle row catches the software bug. If a solver update returns “achievable” there solely because the bound passed, it has promised more than it verified. A better encoder or a tighter bound could change that answer. The older inequality supplies the numerical lower bound. The Lean theorem explains why a developer who intends to cover arbitrary four-message entropy profiles cannot close every such gap by adding finitely many polynomial tests. Particular networks can still have exact solutions. [Checked proof](https://github.com/lefttosolve2/open-math-agents/pull/34235)

@@ -1,6 +1,6 @@
 # Can two sensors share a three-bit radio link?
 
-This teaching example gives a relay an invented budget of three payload bits per pair of readings. For a real monitoring decision, the sample rate and the time available to send the data matter. [Factory vibration monitoring example](research-background/README.md#when-does-vibration-monitoring-actually-strain-a-radio-link)
+This teaching example gives a relay an invented budget of three payload bits per pair of readings. A developer can use it to test what network-planning software tells a user when a proposed link rate passes a mathematical check. [Worked planner example](research-background/README.md#what-should-network-planning-software-tell-its-user) · [Python planner check](planner_check.py)
 
 Imagine two sensors connected to the relay. On each tick, each sensor produces two fresh bits. The relay reads both sensors and prepares two reports. A control room needs both reports, has no sensor readings of its own, and can receive only three bits per tick. Could clever encoding make the reports fit?
 
