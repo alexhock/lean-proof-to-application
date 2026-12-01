@@ -1,6 +1,8 @@
 # Can two sensors share a three-bit radio link?
 
-Imagine you design a radio relay for two factory sensors. On each tick, each sensor produces two fresh bits. The relay reads both sensors and prepares two reports. A control room needs both reports, has no sensor readings of its own, and can receive only three bits per tick. Could clever encoding make the reports fit?
+This teaching example gives a relay an invented budget of three payload bits per pair of readings. For a real monitoring decision, the sample rate and the time available to send the data matter. [Factory vibration monitoring example](research-background/README.md#when-does-vibration-monitoring-actually-strain-a-radio-link)
+
+Imagine two sensors connected to the relay. On each tick, each sensor produces two fresh bits. The relay reads both sensors and prepares two reports. A control room needs both reports, has no sensor readings of its own, and can receive only three bits per tick. Could clever encoding make the reports fit?
 
 A network planner wants to catch an impossible bandwidth promise before anyone builds the radio. In this worked example the basic information checks let three bits pass. A stronger check proves the reports together need **at least 3⅓ bits per tick**. That rules out the proposed link even if the relay batches many ticks together. The example assumes independent ticks, a noiseless link, and lossless recovery. The numbers describe an invented design brief.
 
