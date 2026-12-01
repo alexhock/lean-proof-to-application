@@ -18,3 +18,11 @@ Requires Python 3.12 or later and uses only the standard library. The output inc
 - [Sports betting application](tournament-design/sports-betting.md)
 - [Python example](tournament-design/tournament.py)
 - [Original Lean problem](https://github.com/lefttosolve2/open-math-agents/blob/d2439b57ea/statements/arxiv-1803.00823.lean) · [Merged disproof](https://github.com/lefttosolve2/open-math-agents/pull/14496)
+
+## Network capacity
+
+Could two factory sensors share a three-bit radio link? The basic information checks allow the proposal. A stronger bound rules it out. The example explains how the four-variable entropy proof relates to the limits of network capacity planning. [Worked relay example](network-capacity/README.md) · [Python calculation](network-capacity/relay_bound.py)
+
+```sh
+python network-capacity/relay_bound.py
+```
